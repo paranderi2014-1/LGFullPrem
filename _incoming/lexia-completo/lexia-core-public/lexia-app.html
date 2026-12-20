@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LexIA Paraguay — Estudio Jurídico Inteligente</title>
+  <meta name="description" content="LexIA Paraguay: investigación jurídica oficial (BACN), plazos procesales y herramientas para el profesional del derecho." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #050505;
+      --bg-elev: #0A121A;
+      --bg-card: #0F1720;
+      --fg: #F8F8F8;
+      --fg-muted: #8B93A1;
+      --copper: #B87333;
+      --gold: #D4AF37;
+      --navy: #0B1C2C;
+      --blue: #4D8EFF;
+      --violet: #6246EA;
+      --border: rgba(212, 175, 55, 0.18);
+      --border-strong: rgba(212, 175, 55, 0.35);
+      --success: #22C55E;
+      --danger: #EF4444;
+      --shadow: 0 24px 60px rgba(0,0,0,0.45);
+      --nav-w: 260px;
+      --radius: 14px;
+    }
+
+    [data-theme="light"] {
+      --bg: #F7F5F1;
+      --bg-elev: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --fg: #171D29;
+      --fg-muted: #485568;
+      --border: rgba(182, 143, 112, 0.28);
+      --border-strong: rgba(182, 143, 112, 0.5);
+      --shadow: 0 15px 55px rgba(21,30,38,0.08);
+      --copper: #B68F70;
+      --gold: #9A7B4F;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      display: flex;
+      overflow: hidden;
+    }
+
+    h1, h2, h3, .serif { font-family: "Libre Baskerville", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+
+    /* ——— Sidebar ——— */
+    .sidebar {
+      width: var(--nav-w);
+      flex-shrink: 0;
+      background: var(--bg-elev);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.25rem 1.2rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mark {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--copper));
+      display: grid; place-items: center;
+      font-size: 1.05rem;
+      color: #050505;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 { font-size: 1.05rem; color: var(--fg); }
+    .brand-text p { font-size: 0.68rem; color: var(--fg-muted); margin-top: 0.1rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.85rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .nav-section {
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      padding: 0.75rem 0.65rem 0.35rem;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.58rem 0.7rem;
+      border-radius: 10px;
+      color: var(--fg-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .nav-item:hover { background: rgba(212,175,55,0.07); color: var(--fg); }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(212,175,55,0.14), rgba(184,115,51,0.08));
+      color: var(--gold);
+    }
+    .nav-item .ico { width: 1.15rem; text-align: center; opacity: 0.9; }
+
+    .sidebar-foot {
+      padding: 0.85rem 1rem 1.1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .theme-btn, .status-pill {
+      font-size: 0.75rem;
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--fg-muted);
+      cursor: pointer;
+      text-align: left;
+    }
+    .theme-btn:hover { color: var(--gold); border-color: var(--border-strong); }
+    .status-pill {
+      display: flex; align-items: center; gap: 0.4rem;
+      cursor: default;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px rgba(34,197,94,0.15); }
+
+    /* ——— Main ——— */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100vh;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+      flex-shrink: 0;
+    }
+
+    .topbar h2 { font-size: 1.15rem; }
+    .topbar .sub { font-size: 0.78rem; color: var(--fg-muted); }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+    }
+
+    .view { display: none; max-width: 1100px; margin: 0 auto; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* ——— Components ——— */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .grid { display: grid; gap: 1.15rem; }
+    @media (min-width: 820px) {
+      .grid-2 { grid-template-columns: 1.2fr 0.8fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-hero { grid-template-columns: 1.4fr 1fr; }
+    }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(212,175,55,0.09), rgba(11,28,44,0.6));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem 1.6rem;
+      margin-bottom: 1.35rem;
+    }
+    [data-theme="light"] .hero {
+      background: linear-gradient(145deg, rgba(182,143,112,0.12), #fff);
+    }
+
+    .hero h2 { font-size: 1.55rem; margin-bottom: 0.4rem; }
+    .hero p { color: var(--fg-muted); font-size: 0.92rem; max-width: 38rem; }
+
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1.15rem;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .module-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .module-card .ico { font-size: 1.25rem; margin-bottom: 0.45rem; }
+    .module-card h3 { font-size: 0.98rem; margin-bottom: 0.25rem; }
+    .module-card p { font-size: 0.8rem; color: var(--fg-muted); }
+    .module-card .tag {
+      display: inline-block;
+      margin-top: 0.55rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    label { display: block; font-size: 0.75rem; color: var(--fg-muted); margin-bottom: 0.3rem; letter-spacing: 0.03em; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: var(--fg);
+      border-radius: 10px;
+      padding: 0.68rem 0.8rem;
+      font: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    [data-theme="light"] input, [data-theme="light"] select, [data-theme="light"] textarea {
+      border-color: var(--border);
+      background: #FBF9F6;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+
+    .row { display: grid; gap: 0.8rem; margin-bottom: 0.9rem; }
+    @media (min-width: 560px) {
+      .row-2 { grid-template-columns: 1fr 1fr; }
+      .row-3 { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      background: linear-gradient(135deg, var(--gold), var(--copper));
+      color: #050505;
+      border: none; border-radius: 10px;
+      padding: 0.68rem 1.1rem;
+      font-weight: 600; font-size: 0.88rem;
+      cursor: pointer;
+      transition: filter 0.12s, transform 0.1s;
+    }
+    .btn:hover { filter: brightness(1.06); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--border);
+    }
+
+    .hit {
+      background: var(--bg-elev);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      transition: border-color 0.15s;
+    }
+    [data-theme="light"] .hit { border-color: var(--border); }
+    .hit:hover { border-color: var(--border-strong); }
+    .hit .title { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .hit .meta { display: flex; flex-wrap: wrap; gap: 0.45rem 0.75rem; font-size: 0.74rem; color: var(--fg-muted); }
+    .hit a { color: var(--gold); text-decoration: none; font-weight: 500; }
+    .hit a:hover { text-decoration: underline; }
+    .pill {
+      font-size: 0.66rem; padding: 0.15rem 0.4rem; border-radius: 5px;
+      background: rgba(77,142,255,0.12); color: var(--blue);
+    }
+
+    .status {
+      font-size: 0.82rem; padding: 0.6rem 0.8rem; border-radius: 10px; margin-top: 0.8rem;
+    }
+    .status.ok { background: rgba(34,197,94,0.1); color: #86EFAC; border: 1px solid rgba(34,197,94,0.22); }
+    .status.err { background: rgba(239,68,68,0.1); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.22); }
+    .status.info { background: rgba(77,142,255,0.1); color: #93C5FD; border: 1px solid rgba(77,142,255,0.22); }
+    [data-theme="light"] .status.ok { color: #166534; }
+    [data-theme="light"] .status.err { color: #991B1B; }
+    [data-theme="light"] .status.info { color: #1E40AF; }
+
+    .plazo-box {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(212,175,55,0.08), rgba(184,115,51,0.04));
+      border: 1px solid var(--border);
+    }
+    .plazo-box .due {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin: 0.3rem 0 0.5rem;
+    }
+    .plazo-box ul { margin: 0.4rem 0 0 1.1rem; font-size: 0.83rem; color: var(--fg-muted); }
+
+    .portal-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem;
+      padding: 0.55rem 0.7rem; border-radius: 8px; background: var(--bg-elev);
+      font-size: 0.85rem; margin-bottom: 0.45rem;
+    }
+    .portal-row a { color: var(--gold); text-decoration: none; }
+    .portal-row span { color: var(--fg-muted); font-size: 0.74rem; }
+
+    .disclaimer {
+      margin-top: 1.5rem; font-size: 0.73rem; color: var(--fg-muted);
+      border-top: 1px solid rgba(255,255,255,0.05); padding-top: 0.9rem; line-height: 1.5;
+    }
+
+    .spinner {
+      width: 15px; height: 15px;
+      border: 2px solid rgba(5,5,5,0.2);
+      border-top-color: #050505;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Mobile */
+    .menu-toggle {
+      display: none;
+      background: transparent; border: 1px solid var(--border);
+      color: var(--fg); border-radius: 8px; padding: 0.4rem 0.6rem; cursor: pointer;
+    }
+    @media (max-width: 820px) {
+      .sidebar {
+        position: fixed; left: 0; top: 0; bottom: 0;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .menu-toggle { display: inline-flex; }
+      .content { padding: 1.1rem; }
+    }
+
+    .overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 30;
+    }
+    .overlay.show { display: block; }
+
+    /* ——— Chat ——— */
+    .chat-layout {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 110px);
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .msg { max-width: 92%; }
+    .msg.user { align-self: flex-end; }
+    .msg.assistant { align-self: flex-start; }
+    .msg-role {
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      margin-bottom: 0.25rem;
+    }
+    .msg.user .msg-role { text-align: right; }
+    .msg-body {
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .msg.assistant .msg-body {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+    .msg.user .msg-body {
+      background: linear-gradient(135deg, rgba(212,175,55,0.2), rgba(184,115,51,0.12));
+      border: 1px solid var(--border-strong);
+    }
+    .msg-body a { color: var(--gold); }
+    .msg-body .src-list {
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .msg-body .src-list li { margin: 0.25rem 0 0.25rem 1rem; }
+    .msg.typing .msg-body { color: var(--fg-muted); font-style: italic; }
+
+    .chat-composer {
+      border-top: 1px solid var(--border);
+      padding: 0.85rem 1rem 1rem;
+      background: var(--bg-elev);
+    }
+    .chat-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.65rem;
+    }
+    .sug {
+      font-size: 0.72rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--fg-muted);
+      cursor: pointer;
+    }
+    .sug:hover { color: var(--gold); border-color: var(--border-strong); }
+    .composer-row {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-end;
+    }
+    .composer-row textarea {
+      flex: 1;
+      resize: none;
+      min-height: 44px;
+      max-height: 120px;
+    }
+    .chat-hint {
+      font-size: 0.7rem;
+      color: var(--fg-muted);
+      margin-top: 0.45rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="mark">⚖</div>
+      <div class="brand-text">
+        <h1>LexIA</h1>
+        <p>Paraguay · LegalTech</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-section">Principal</div>
+      <button class="nav-item active" data-view="home"><span class="ico">⌂</span> Inicio</button>
+      <button class="nav-item" data-view="research"><span class="ico">⌕</span> Investigación</button>
+      <button class="nav-item" data-view="plazos"><span class="ico">◷</span> Plazos</button>
+
+      <div class="nav-section">Fuentes</div>
+      <button class="nav-item" data-view="portals"><span class="ico">◎</span> Portales oficiales</button>
+
+      <div class="nav-section">Asistente</div>
+      <button class="nav-item" data-view="chat"><span class="ico">◉</span> Chat IA</button>
+
+      <div class="nav-section">Próximamente</div>
+      <button class="nav-item" data-view="expedientes" disabled style="opacity:0.45;cursor:not-allowed" title="En desarrollo"><span class="ico">▤</span> Expedientes</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="status-pill"><span class="dot"></span> BACN conectado</div>
+      <button class="theme-btn" id="themeBtn">Cambiar tema claro / oscuro</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <button class="menu-toggle" id="menuToggle" aria-label="Menú">☰</button>
+        <div>
+          <h2 id="pageTitle">Inicio</h2>
+          <div class="sub" id="pageSub">Estudio jurídico inteligente · fuentes oficiales</div>
+        </div>
+      </div>
+      <div class="sub" style="font-size:0.72rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--gold);">Producción · datos reales</div>
+    </div>
+
+    <div class="content">
+      <!-- HOME -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <h2 class="serif">LexIA Paraguay</h2>
+          <p>
+            Plataforma jurídica conectada a fuentes oficiales del Estado paraguayo.
+            Investigación normativa en tiempo real vía BACN, cálculo de plazos procesales
+            y trazabilidad de consultas. Sin datos inventados.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="module-card" data-go="chat">
+            <div class="ico">◉</div>
+            <h3 class="serif">Chat IA</h3>
+            <p>Asistente que consulta BACN y portales oficiales. Respuestas con fuentes y sin invención de normas.</p>
+            <span class="tag">Operativo</span>
+          </div>
+          <div class="module-card" data-go="research">
+            <div class="ico">⌕</div>
+            <h3 class="serif">Investigación BACN</h3>
+            <p>Búsqueda en vivo en la Biblioteca y Archivo Central del Congreso Nacional. Enlace a la ficha original.</p>
+            <span class="tag">Operativo</span>
+          </div>
+          <div class="module-card" data-go="plazos">
+            <div class="ico">◷</div>
+            <h3 class="serif">Plazos procesales</h3>
+            <p>Días corridos y hábiles, feriados paraguayos y exclusión del día de inicio.</p>
+            <span class="tag">Operativo</span>
+          </div>
+        </div>
+
+        <p class="disclaimer">
+          LexIA no inventa leyes, artículos ni jurisprudencia. Toda norma mostrada proviene de consultas a portales institucionales.
+          La vigencia y las modificaciones deben confirmarse en la fuente original. Esta herramienta no sustituye el criterio profesional.
+        </p>
+      </section>
+
+      <!-- RESEARCH -->
+      <section class="view" id="view-research">
+        <div class="card">
+          <h2 class="serif" style="font-size:1.15rem;margin-bottom:0.3rem;">Búsqueda jurídica oficial</h2>
+          <p style="font-size:0.84rem;color:var(--fg-muted);margin-bottom:1.1rem;">
+            Consulta en tiempo real al buscador de BACN (<code style="font-size:0.78rem;">buscar.php?j=si</code>).
+            Cada resultado incluye enlace a la ficha original. No se generan normas.
+          </p>
+
+          <div class="row">
+            <div>
+              <label for="q">Término (ley, código, número, tema…)</label>
+              <input id="q" type="search" placeholder="Ej: código del trabajo, 1183, niñez y adolescencia" autocomplete="off" />
+            </div>
+          </div>
+
+          <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+            <button class="btn" id="btnSearch"><span id="searchLabel">Buscar en BACN</span></button>
+            <button class="btn btn-ghost" id="btnExamples" type="button">Ejemplos</button>
+          </div>
+
+          <div id="searchStatus"></div>
+          <div class="grid" id="results" style="margin-top:1rem;gap:0.65rem;"></div>
+        </div>
+
+        <p class="disclaimer">
+          Fuente: Biblioteca y Archivo Central del Congreso Nacional (BACN).
+          Si una ficha no carga o el enlace cambia, abra el buscador oficial de BACN y verifique manualmente.
+        </p>
+      </section>
+
+      <!-- PLAZOS -->
+      <section class="view" id="view-plazos">
+        <div class="grid grid-2">
+          <div class="card">
+            <h2 class="serif" style="font-size:1.15rem;margin-bottom:0.3rem;">Cálculo de plazos</h2>
+            <p style="font-size:0.84rem;color:var(--fg-muted);margin-bottom:1.1rem;">
+              Motor de días corridos / hábiles con feriados nacionales de Paraguay.
+              Herramienta de apoyo; contraste siempre con el texto legal vigente.
+            </p>
+
+            <div class="row row-2">
+              <div>
+                <label for="start">Fecha de inicio</label>
+                <input id="start" type="date" />
+              </div>
+              <div>
+                <label for="days">Cantidad de días</label>
+                <input id="days" type="number" min="1" max="365" value="10" />
+              </div>
+            </div>
+            <div class="row row-2">
+              <div>
+                <label for="mode">Modo</label>
+                <select id="mode">
+                  <option value="habiles">Días hábiles</option>
+                  <option value="corridos">Días corridos</option>
+                </select>
+              </div>
+              <div>
+                <label for="exclude">Excluir día de inicio</label>
+                <select id="exclude">
+                  <option value="yes" selected>Sí (regla habitual)</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn" id="btnPlazo">Calcular vencimiento</button>
+            <div id="plazoOut"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="serif" style="font-size:1rem;margin-bottom:0.5rem;">Notas de uso</h3>
+            <ul style="font-size:0.84rem;color:var(--fg-muted);padding-left:1.15rem;line-height:1.65;">
+              <li>Por defecto se excluye el día de la notificación o del acto.</li>
+              <li>En días hábiles no se cuentan sábados, domingos ni feriados de la lista base.</li>
+              <li>Si el vencimiento cae en inhábil, se traslada al siguiente día hábil.</li>
+              <li>Actualice la lista de feriados cada año según el calendario oficial.</li>
+              <li>Verifique el Código Procesal Civil y normas especiales aplicables al caso.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section class="view" id="view-chat">
+        <div class="chat-layout">
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg assistant">
+              <div class="msg-role">LexIA</div>
+              <div class="msg-body">
+                Soy el asistente jurídico de LexIA Paraguay. Consulto fuentes oficiales (principalmente BACN) para responder.
+                <br><br>
+                <strong>Puedo ayudar con:</strong> identificación de normas, ubicación de códigos y leyes, plazos, orientación sobre dónde buscar jurisprudencia o trámites, y enlaces a portales institucionales.
+                <br><br>
+                <em>No invento artículos ni fallos. Si no hay fuente verificable, lo indico.</em>
+                <br><br>
+                Escribí tu consulta como lo harías con un colega.
+              </div>
+            </div>
+          </div>
+          <div class="chat-composer">
+            <div class="chat-suggestions" id="chatSuggestions">
+              <button type="button" class="sug" data-q="¿Cuál es la ley del Código del Trabajo y dónde la consulto en BACN?">Código del Trabajo</button>
+              <button type="button" class="sug" data-q="Buscá normas sobre niñez y adolescencia en Paraguay">Niñez y adolescencia</button>
+              <button type="button" class="sug" data-q="¿Cómo se calculan los plazos en días hábiles según la práctica procesal?">Plazos hábiles</button>
+              <button type="button" class="sug" data-q="¿Dónde consulto la Constitución Nacional y el Código Civil?">Constitución y Código Civil</button>
+            </div>
+            <div class="composer-row">
+              <textarea id="chatInput" rows="2" placeholder="Consultá como abogado paraguayo… (ej. preaviso laboral, plazos de contestación, ley de migraciones)"></textarea>
+              <button class="btn" id="btnChatSend">Enviar</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.45rem;gap:0.5rem;flex-wrap:wrap;">
+              <p class="chat-hint" style="margin:0;">Respuestas fundamentadas en BACN y portales oficiales. Verificá siempre el texto vigente.</p>
+              <button type="button" class="btn btn-ghost" id="btnClearChat" style="padding:0.3rem 0.6rem;font-size:0.72rem;">Limpiar chat</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTALS -->
+      <section class="view" id="view-portals">
+        <div class="card">
+          <h2 class="serif" style="font-size:1.15rem;margin-bottom:0.3rem;">Portales oficiales</h2>
+          <p style="font-size:0.84rem;color:var(--fg-muted);margin-bottom:1rem;">
+            Enlaces institucionales. Respetamos las condiciones de acceso y uso de cada organismo.
+            No se realiza scraping agresivo ni se almacenan textos completos sin necesidad.
+          </p>
+          <div id="portals"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // ——— API backend + BACN fallback ———
+    const API_BASE = localStorage.getItem("lexia-api") || "http://127.0.0.1:8787";
+    let apiOnline = false;
+    (async () => {
+      try {
+        const r = await fetch(API_BASE + "/api/health", { signal: AbortSignal.timeout(2500) });
+        apiOnline = r.ok;
+        const pill = document.querySelector(".status-pill");
+        if (pill && apiOnline) pill.innerHTML = '<span class="dot"></span> API + BACN conectados';
+      } catch { apiOnline = false; }
+    })();
+
+    const BACN_BASE = "https://www.bacn.gov.py";
+    const SEARCH_JSON = BACN_BASE + "/buscar.php?j=si&s=";
+
+    function slugify(title) {
+      return title.toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+    }
+    function buildUrl(id, title) {
+      return BACN_BASE + "/leyes-paraguayas/" + id + "/" + slugify(title);
+    }
+
+    async function searchBacn(query, limit = 14) {
+      const q = query.trim();
+      if (q.length < 2) return { ok: false, error: "Mínimo 2 caracteres." };
+
+      // Preferir backend (sin CORS, extractos server-side)
+      if (apiOnline) {
+        try {
+          const res = await fetch(API_BASE + "/api/search?q=" + encodeURIComponent(q) + "&limit=" + limit);
+          const data = await res.json();
+          if (data.ok) return data;
+        } catch { /* fallback cliente */ }
+      }
+
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 12000);
+        const res = await fetch(SEARCH_JSON + encodeURIComponent(q), {
+          signal: ctrl.signal,
+          headers: { Accept: "application/json" }
+        });
+        clearTimeout(t);
+        if (!res.ok) return { ok: false, error: "BACN respondió HTTP " + res.status };
+        const data = await res.json();
+        if (!Array.isArray(data)) return { ok: false, error: "Formato inesperado de BACN." };
+        const results = data
+          .filter(i => i.id_documento && i.titulo_documento)
+          .slice(0, limit)
+          .map(i => ({
+            id: String(i.id_documento),
+            title: String(i.titulo_documento).trim(),
+            category: (i.nombre_categoria || "Leyes Paraguayas").trim(),
+            url: buildUrl(String(i.id_documento), String(i.titulo_documento))
+          }));
+        return { ok: true, results };
+      } catch (e) {
+        return { ok: false, error: e.name === "AbortError" ? "Tiempo de espera agotado." : (e.message || "Error de red") };
+      }
+    }
+
+    // ——— Plazos ———
+    const HOLIDAYS = new Set([
+      "2025-01-01","2025-03-01","2025-04-17","2025-04-18","2025-05-01","2025-05-14","2025-05-15",
+      "2025-06-12","2025-08-15","2025-09-29","2025-12-08","2025-12-25",
+      "2026-01-01","2026-03-01","2026-04-02","2026-04-03","2026-05-01","2026-05-14","2026-05-15",
+      "2026-06-12","2026-08-15","2026-09-29","2026-12-08","2026-12-25"
+    ]);
+    function parseDate(iso) {
+      const [y,m,d] = iso.split("-").map(Number);
+      return new Date(y, m-1, d);
+    }
+    function fmtISO(d) {
+      return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    }
+    function fmtEs(d) {
+      return d.toLocaleDateString("es-PY", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+    }
+    function isWeekend(d) { const n = d.getDay(); return n===0 || n===6; }
+    function isHoliday(d) { return HOLIDAYS.has(fmtISO(d)); }
+    function isBusiness(d) { return !isWeekend(d) && !isHoliday(d); }
+    function nextBusiness(d) {
+      const n = new Date(d); n.setDate(n.getDate()+1);
+      while (!isBusiness(n)) n.setDate(n.getDate()+1);
+      return n;
+    }
+    function computeDeadline({ startDate, days, mode, excludeStart }) {
+      let current = parseDate(startDate);
+      if (isNaN(current)) throw new Error("Fecha inválida");
+      const notes = [];
+      if (excludeStart) {
+        current.setDate(current.getDate() + 1);
+        notes.push("Se excluyó el día de inicio (el plazo corre desde el día siguiente).");
+      }
+      if (mode === "corridos") {
+        current.setDate(current.getDate() + (days - 1));
+        while (!isBusiness(current)) {
+          current = nextBusiness(current);
+          notes.push("El vencimiento original caía en día inhábil; se trasladó al siguiente día hábil.");
+        }
+      } else {
+        let counted = 0;
+        while (counted < days) {
+          if (isBusiness(current)) counted++;
+          if (counted < days) current.setDate(current.getDate() + 1);
+        }
+        notes.push("Se contaron " + days + " días hábiles (excluyendo sábados, domingos y feriados).");
+      }
+      return {
+        dueDate: fmtISO(current),
+        dueDateFormatted: fmtEs(current),
+        notes,
+        disclaimer: "Herramienta de apoyo. Verifique el texto legal vigente, feriados oficiales y jurisprudencia. LexIA no sustituye el criterio profesional."
+      };
+    }
+
+    // ——— Navigation ———
+    const titles = {
+      home: ["Inicio", "Estudio jurídico inteligente · fuentes oficiales"],
+      research: ["Investigación", "Búsqueda en BACN · enlaces a fichas originales"],
+      plazos: ["Plazos procesales", "Cómputo de días corridos y hábiles"],
+      portals: ["Portales oficiales", "Instituciones del Estado paraguayo"],
+      chat: ["Chat IA", "Asistente fundamentado en fuentes oficiales"]
+    };
+
+    function go(view) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      const el = document.getElementById("view-" + view);
+      if (el) el.classList.add("active");
+      const nav = document.querySelector('.nav-item[data-view="' + view + '"]');
+      if (nav) nav.classList.add("active");
+      const t = titles[view] || ["LexIA", ""];
+      document.getElementById("pageTitle").textContent = t[0];
+      document.getElementById("pageSub").textContent = t[1];
+      closeSidebar();
+    }
+
+    document.querySelectorAll(".nav-item:not([disabled])").forEach(btn => {
+      btn.addEventListener("click", () => go(btn.dataset.view));
+    });
+    document.querySelectorAll("[data-go]").forEach(card => {
+      card.addEventListener("click", () => go(card.dataset.go));
+    });
+
+    // Mobile sidebar
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    function openSidebar() { sidebar.classList.add("open"); overlay.classList.add("show"); }
+    function closeSidebar() { sidebar.classList.remove("open"); overlay.classList.remove("show"); }
+    document.getElementById("menuToggle").addEventListener("click", openSidebar);
+    overlay.addEventListener("click", closeSidebar);
+
+    // Theme
+    const root = document.documentElement;
+    const saved = localStorage.getItem("lexia-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("lexia-theme", next);
+    });
+
+    // Search
+    const $ = id => document.getElementById(id);
+    $("start").valueAsDate = new Date();
+
+    $("btnSearch").addEventListener("click", async () => {
+      const btn = $("btnSearch");
+      const label = $("searchLabel");
+      btn.disabled = true;
+      label.innerHTML = '<span class="spinner"></span> Consultando BACN…';
+      $("searchStatus").innerHTML = "";
+      $("results").innerHTML = "";
+
+      const res = await searchBacn($("q").value);
+      btn.disabled = false;
+      label.textContent = "Buscar en BACN";
+
+      if (!res.ok) {
+        $("searchStatus").innerHTML = '<div class="status err">' + escapeHtml(res.error) + '</div>';
+        return;
+      }
+      if (!res.results.length) {
+        $("searchStatus").innerHTML = '<div class="status info">Sin resultados en BACN. Pruebe otro término o el número de ley.</div>';
+        return;
+      }
+      $("searchStatus").innerHTML = '<div class="status ok">' + res.results.length + ' resultados oficiales desde BACN. Cada enlace apunta a la ficha original.</div>';
+      $("results").innerHTML = res.results.map(r => `
+        <article class="hit">
+          <div class="title">${escapeHtml(r.title)}</div>
+          <div class="meta">
+            <span class="pill">${escapeHtml(r.category)}</span>
+            <span>ID ${escapeHtml(r.id)}</span>
+            <a href="${r.url}" target="_blank" rel="noopener noreferrer">Ficha oficial ↗</a>
+          </div>
+        </article>
+      `).join("");
+    });
+
+    $("q").addEventListener("keydown", e => { if (e.key === "Enter") $("btnSearch").click(); });
+    $("btnExamples").addEventListener("click", () => {
+      const ex = ["código del trabajo","código civil","código procesal civil","niñez y adolescencia","1183","constitución"];
+      $("q").value = ex[Math.floor(Math.random() * ex.length)];
+      $("btnSearch").click();
+    });
+
+    // Plazos
+    $("btnPlazo").addEventListener("click", () => {
+      try {
+        const r = computeDeadline({
+          startDate: $("start").value,
+          days: parseInt($("days").value, 10),
+          mode: $("mode").value,
+          excludeStart: $("exclude").value === "yes"
+        });
+        $("plazoOut").innerHTML = `
+          <div class="plazo-box">
+            <div style="font-size:0.74rem;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.05em;">Fecha de vencimiento</div>
+            <div class="due">${escapeHtml(r.dueDateFormatted)}</div>
+            <div style="font-size:0.84rem;">ISO: ${r.dueDate}</div>
+            <ul>${r.notes.map(n => "<li>" + escapeHtml(n) + "</li>").join("")}</ul>
+            <p style="margin-top:0.7rem;font-size:0.74rem;color:var(--fg-muted);">${escapeHtml(r.disclaimer)}</p>
+          </div>`;
+      } catch (e) {
+        $("plazoOut").innerHTML = '<div class="status err">' + escapeHtml(e.message) + '</div>';
+      }
+    });
+
+    // Portals
+    const portals = [
+      { name: "BACN — Leyes Paraguayas", url: "https://www.bacn.gov.py/leyes-paraguayas", role: "Normativa principal" },
+      { name: "BACN — Buscador", url: "https://www.bacn.gov.py/buscar/buscar", role: "Búsqueda oficial" },
+      { name: "Congreso Nacional", url: "https://www.congreso.gov.py", role: "Poder Legislativo" },
+      { name: "Poder Judicial / CSJ", url: "https://www.pj.gov.py", role: "Jurisprudencia y justicia" },
+      { name: "Gaceta Oficial", url: "https://www.gacetaoficial.gov.py", role: "Publicación oficial" },
+      { name: "SILPY — Sistema de Información Legislativa", url: "https://silpy.congreso.gov.py", role: "Trámite legislativo" }
+    ];
+    $("portals").innerHTML = portals.map(p => `
+      <div class="portal-row">
+        <a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.name}</a>
+        <span>${p.role}</span>
+      </div>
+    `).join("");
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    // ——— Chat IA fundamentado (BACN + portales + historial) ———
+    const CHAT_KEY = "lexia-chat-v1";
+    const chatMessages = $("chatMessages");
+    const chatInput = $("chatInput");
+    const btnChatSend = $("btnChatSend");
+
+    // Mapa de conocimiento jurídico paraguayo → consulta BACN + orientación
+    const LEGAL_MAP = [
+      { re: /c[oó]digo\s+del?\s+trabajo|ley\s*213\b|c[oó]digo\s+laboral|preaviso|indemnizaci[oó]n\s+laboral|despido|aguinaldo|salario\s+m[ií]nimo|contrato\s+de\s+trabajo/i,
+        q: "código del trabajo", area: "Laboral",
+        tip: "La norma base es la <strong>Ley Nº 213/93 Código del Trabajo</strong> (con modificaciones posteriores, p. ej. Ley 496/95 y otras). Verificá el texto consolidado en BACN. Para liquidaciones usá el módulo de plazos y contrastá con el articulado vigente." },
+      { re: /c[oó]digo\s+civil|ley\s*1183\b|obligaciones|contratos\s+civiles|prescripci[oó]n\s+civil|capacidad\s+civil|personas\s+jur[ií]dicas/i,
+        q: "código civil 1183", area: "Civil",
+        tip: "El <strong>Código Civil</strong> es la Ley Nº 1183/85. Está publicado en BACN. Suele haber leyes modificatorias; confirmá vigencia en la ficha oficial." },
+      { re: /c[oó]digo\s+procesal\s+civil|cpc\b|ley\s*1337\b|demanda|contestaci[oó]n|notificaci[oó]n|embargo|ejecuci[oó]n\s+de\s+sentencia/i,
+        q: "código procesal civil", area: "Procesal civil",
+        tip: "El <strong>Código Procesal Civil</strong> (Ley Nº 1337) regula el proceso civil. Los plazos procesales se interpretan según sus reglas y la práctica judicial; usá el módulo <strong>Plazos</strong> de LexIA como apoyo." },
+      { re: /c[oó]digo\s+penal|ley\s*1160\b|delito|pena|tipicidad/i,
+        q: "código penal", area: "Penal",
+        tip: "El <strong>Código Penal</strong> es la Ley Nº 1160/97 (con reformas). El texto oficial está en BACN. La tipificación y penas deben leerse en la versión vigente." },
+      { re: /c[oó]digo\s+procesal\s+penal|cpp\b|ley\s*1286\b|imputado|audiencia\s+preliminar|juicio\s+oral/i,
+        q: "código procesal penal", area: "Procesal penal",
+        tip: "El <strong>Código Procesal Penal</strong> (Ley Nº 1286/98) rige el proceso penal. Consultá el texto en BACN y la jurisprudencia de la CSJ en el portal del Poder Judicial." },
+      { re: /ni[nñ]ez|adolescencia|ley\s*1680\b|menor\s+de\s+edad|patria\s+potestad|adopci[oó]n/i,
+        q: "código de la niñez y la adolescencia", area: "Niñez y adolescencia",
+        tip: "La norma central es la <strong>Ley Nº 1680/01 Código de la Niñez y la Adolescencia</strong>. Hay leyes posteriores sobre protección y procedimientos; verificá en BACN." },
+      { re: /constituci[oó]n\s+nacional|carta\s+magna|garant[ií]as\s+constitucionales|derechos\s+fundamentales/i,
+        q: "constitución de la república del paraguay", area: "Constitucional",
+        tip: "La <strong>Constitución de la República del Paraguay (1992)</strong> está disponible en BACN. Para debates constituyentes y materiales complementarios, también el portal de la Biblioteca del Congreso." },
+      { re: /migraci[oó]n|extranjer|residencia|ley\s*6984\b/i,
+        q: "migraciones", area: "Migraciones",
+        tip: "La <strong>Ley Nº 6984/22 de Migraciones</strong> es la norma marco. Confirmá texto y reglamentación en BACN y en el portal de la Dirección General de Migraciones." },
+      { re: /tr[aá]nsito|seguridad\s+vial|ley\s*5016\b|licencia\s+de\s+conducir|infracci[oó]n\s+de\s+tr[aá]nsito/i,
+        q: "tránsito y seguridad vial", area: "Tránsito",
+        tip: "La <strong>Ley Nº 5016/14 de Tránsito y Seguridad Vial</strong> es la referencia principal. Verificá modificaciones en BACN." },
+      { re: /funci[oó]n\s+p[uú]blica|servicio\s+civil|ley\s*1626|ley\s*7445|funcionario\s+p[uú]blico/i,
+        q: "función pública", area: "Función pública",
+        tip: "El régimen de la función pública ha tenido varias normas (incluida la Ley 1626/00 y actualizaciones posteriores como la Ley 7445/25). Consultá el texto vigente en BACN." },
+      { re: /arancel|honorarios\s+de\s+abogado|ley\s*1376\b/i,
+        q: "arancel de honorarios de abogados", area: "Aranceles",
+        tip: "La <strong>Ley Nº 1376/88</strong> regula el arancel de honorarios de abogados y procuradores. Confirmá si hay actualizaciones en BACN." },
+      { re: /tribut|impuesto|iva|iracis|ley\s*6380\b/i,
+        q: "modernización sistema tributario", area: "Tributario",
+        tip: "La normativa tributaria incluye la Ley Nº 6380/19 y otras. El texto oficial y modificaciones se consultan en BACN; la aplicación práctica en DNIT." },
+      { re: /jurisprudencia|fallo|acordada|corte\s+suprema|csj/i,
+        q: null, area: "Jurisprudencia",
+        tip: "La jurisprudencia de la <strong>Corte Suprema de Justicia</strong> se consulta en el portal del <a href=\"https://www.pj.gov.py\" target=\"_blank\" rel=\"noopener\">Poder Judicial</a>. LexIA no inventa fallos; te orienta al repositorio oficial." },
+      { re: /gaceta\s+oficial|publicaci[oó]n\s+oficial/i,
+        q: null, area: "Publicación oficial",
+        tip: "Las normas se publican en la <a href=\"https://www.gacetaoficial.gov.py\" target=\"_blank\" rel=\"noopener\">Gaceta Oficial</a>. La entrada en vigencia suele vincularse a la publicación, salvo disposición especial." },
+      { re: /plazo|d[ií]as\s+h[aá]biles|d[ií]as\s+corridos|vencimiento|c[oó]mputo\s+de\s+plazo/i,
+        q: "código procesal civil", area: "Plazos",
+        tip: null }
+    ];
+
+    function matchLegal(text) {
+      for (const m of LEGAL_MAP) {
+        if (m.re.test(text)) return m;
+      }
+      return null;
+    }
+
+    function extractSearchTerms(text) {
+      const matched = matchLegal(text);
+      if (matched && matched.q) return matched.q;
+      const t = text.toLowerCase();
+      const num = t.match(/ley\s*n?[ºo°]?\s*(\d{2,5})/i) || t.match(/\b(\d{3,5})\b/);
+      if (num) return "ley " + num[1];
+      const stop = new Set(["el","la","los","las","un","una","de","del","en","y","o","a","que","para","por","con","sobre","como","cual","dónde","donde","buscá","busca","consultar","norma","ley","paraguay","paraguayo","tengo","una","consulta","sobre","me","podrías","podes","podés","decir","cuál","cual","es"]);
+      const words = t.replace(/[¿?¡!.,;:()«»"]/g, " ").split(/\s+/).filter(w => w.length > 3 && !stop.has(w));
+      return words.slice(0, 6).join(" ") || t.slice(0, 80);
+    }
+
+    function isPlazoQuestion(text) {
+      return /plazo|d[ií]as\s+h[aá]biles|d[ií]as\s+corridos|vencimiento|c[oó]mputo/i.test(text);
+    }
+
+    function appendMsg(role, html, isTyping = false) {
+      const div = document.createElement("div");
+      div.className = "msg " + role + (isTyping ? " typing" : "");
+      div.innerHTML = `
+        <div class="msg-role">${role === "user" ? "Vos" : "LexIA"}</div>
+        <div class="msg-body">${html}</div>`;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    }
+
+    function saveChat() {
+      try {
+        const items = [];
+        chatMessages.querySelectorAll(".msg:not(.typing)").forEach(m => {
+          items.push({
+            role: m.classList.contains("user") ? "user" : "assistant",
+            html: m.querySelector(".msg-body")?.innerHTML || ""
+          });
+        });
+        // Guardar solo últimos 40 mensajes
+        localStorage.setItem(CHAT_KEY, JSON.stringify(items.slice(-40)));
+      } catch (_) {}
+    }
+
+    function loadChat() {
+      try {
+        const raw = localStorage.getItem(CHAT_KEY);
+        if (!raw) return;
+        const items = JSON.parse(raw);
+        if (!Array.isArray(items) || !items.length) return;
+        // Mantener el mensaje de bienvenida solo si no hay historial útil
+        chatMessages.innerHTML = "";
+        items.forEach(it => appendMsg(it.role, it.html));
+      } catch (_) {}
+    }
+
+    async function groundedReply(userText) {
+      const matched = matchLegal(userText);
+      const terms = extractSearchTerms(userText);
+      const needsBacn = !matched || matched.q !== null;
+      const bacn = needsBacn ? await searchBacn(terms, 8) : { ok: true, results: [] };
+
+      let html = "";
+
+      // Área detectada
+      if (matched) {
+        html += `<p><span class="pill">${escapeHtml(matched.area)}</span></p>`;
+        if (matched.tip) {
+          html += `<p>${matched.tip}</p>`;
+        }
+      }
+
+      // Plazos
+      if (isPlazoQuestion(userText)) {
+        html += `<p>Para el <strong>cómputo de plazos procesales</strong> en la práctica paraguaya:</p>
+          <ul style="margin:0.45rem 0 0.55rem 1.1rem;">
+            <li>Regla habitual: el día del acto o notificación <strong>no se cuenta</strong>; el plazo corre desde el día siguiente.</li>
+            <li>En <em>días hábiles</em> no se computan sábados, domingos ni feriados nacionales.</li>
+            <li>Si el vencimiento cae en día inhábil, suele trasladarse al siguiente día hábil.</li>
+          </ul>
+          <p>Usá el módulo <strong>Plazos</strong> de LexIA para un cálculo concreto. La referencia general es el <strong>Código Procesal Civil</strong> y normas especiales de cada materia. Siempre contrastá con el texto vigente.</p>`;
+      }
+
+      // Resultados BACN
+      if (bacn.ok && bacn.results.length) {
+        html += `<p>Normas y documentos encontrados en <strong>BACN</strong> para «${escapeHtml(terms)}»:</p>`;
+        html += `<div class="src-list"><ul>`;
+        bacn.results.slice(0, 7).forEach(r => {
+          html += `<li><a href="${r.url}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a>
+            <span style="color:var(--fg-muted);font-size:0.74rem;"> · ${escapeHtml(r.category)} · ID ${escapeHtml(r.id)}</span></li>`;
+        });
+        html += `</ul></div>`;
+        html += `<p style="margin-top:0.6rem;font-size:0.82rem;color:var(--fg-muted);">
+          Abrí la ficha oficial para el texto completo, vigencia, modificaciones y derogaciones.
+          LexIA no inventa artículos ni afirma vigencia sin constancia en la fuente.
+        </p>`;
+      } else if (bacn.ok && !bacn.results.length && needsBacn) {
+        html += `<p>No encontré resultados directos en BACN para «${escapeHtml(terms)}».</p>
+          <p>Sugerencias: usá el <strong>número de ley</strong>, el nombre exacto del código, o términos más cortos.
+          También podés ir al módulo <strong>Investigación</strong> o al
+          <a href="https://www.bacn.gov.py/buscar/buscar" target="_blank" rel="noopener">buscador oficial de BACN</a>.</p>`;
+      } else if (!bacn.ok) {
+        html += `<p>No pude consultar BACN ahora (${escapeHtml(bacn.error)}).
+          Intentá de nuevo o entrá a <a href="https://www.bacn.gov.py/buscar/buscar" target="_blank" rel="noopener">bacn.gov.py</a>.</p>`;
+      }
+
+      // Portales de apoyo
+      html += `<p style="margin-top:0.7rem;"><strong>Portales oficiales:</strong>
+        <a href="https://www.bacn.gov.py/leyes-paraguayas" target="_blank" rel="noopener">BACN</a> ·
+        <a href="https://www.pj.gov.py" target="_blank" rel="noopener">Poder Judicial</a> ·
+        <a href="https://www.gacetaoficial.gov.py" target="_blank" rel="noopener">Gaceta Oficial</a> ·
+        <a href="https://silpy.congreso.gov.py" target="_blank" rel="noopener">SILPY</a> ·
+        <a href="https://www.congreso.gov.py" target="_blank" rel="noopener">Congreso</a>
+      </p>`;
+
+      if (!html.trim()) {
+        html = `<p>Para responder con fundamento necesito localizar normas en BACN u orientarte a un portal oficial.</p>
+          <p>Indicá el <strong>código</strong>, el <strong>número de ley</strong> o el instituto (ej. preaviso laboral, plazos de contestación, ley de migraciones).</p>`;
+      }
+
+      html += `<p style="margin-top:0.75rem;font-size:0.73rem;color:var(--fg-muted);border-top:1px solid var(--border);padding-top:0.5rem;">
+        Respuesta fundamentada en búsqueda de fuentes oficiales. No es dictamen jurídico ni sustituye el criterio profesional ni el texto vigente.
+      </p>`;
+
+      return html;
+    }
+
+    function formatApiAnswer(data) {
+      // Convert markdown-ish answer from API to simple HTML
+      let html = escapeHtml(data.answer)
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n\n/g, "</p><p>")
+        .replace(/\n/g, "<br>");
+      html = "<p>" + html + "</p>";
+      if (data.area) {
+        html = '<p><span class="pill">' + escapeHtml(data.area) + "</span></p>" + html;
+      }
+      if (data.sources && data.sources.length) {
+        html += '<div class="src-list"><ul>';
+        data.sources.slice(0, 8).forEach(s => {
+          html += '<li><a href="' + s.url + '" target="_blank" rel="noopener">' + escapeHtml(s.title) + "</a></li>";
+        });
+        html += "</ul></div>";
+      }
+      if (data.model) {
+        html += '<p style="margin-top:0.5rem;font-size:0.72rem;color:var(--fg-muted);">Motor: ' +
+          escapeHtml(data.model === "grok" ? "Grok (LLM + fuentes)" : "grounded-template + BACN") + "</p>";
+      }
+      return html;
+    }
+
+    async function sendChat() {
+      const text = (chatInput.value || "").trim();
+      if (!text) return;
+      chatInput.value = "";
+      appendMsg("user", escapeHtml(text));
+      const typing = appendMsg("assistant", "Consultando BACN y fuentes oficiales…", true);
+      btnChatSend.disabled = true;
+
+      try {
+        let reply;
+        if (apiOnline) {
+          try {
+            const res = await fetch(API_BASE + "/api/chat", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ message: text, includeExcerpt: true })
+            });
+            const data = await res.json();
+            if (data.ok) reply = formatApiAnswer(data);
+          } catch { /* fallback local */ }
+        }
+        if (!reply) reply = await groundedReply(text);
+        typing.remove();
+        appendMsg("assistant", reply);
+        saveChat();
+      } catch (e) {
+        typing.remove();
+        appendMsg("assistant", "Error al procesar la consulta: " + escapeHtml(e.message || "desconocido") + ". Intentá de nuevo.");
+      }
+      btnChatSend.disabled = false;
+      chatInput.focus();
+    }
+
+    btnChatSend.addEventListener("click", sendChat);
+    chatInput.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendChat();
+      }
+    });
+    document.querySelectorAll(".sug").forEach(btn => {
+      btn.addEventListener("click", () => {
+        chatInput.value = btn.getAttribute("data-q") || btn.textContent;
+        sendChat();
+      });
+    });
+
+    // Restaurar historial
+    loadChat();
+
+    $("btnClearChat").addEventListener("click", () => {
+      localStorage.removeItem(CHAT_KEY);
+      chatMessages.innerHTML = `
+        <div class="msg assistant">
+          <div class="msg-role">LexIA</div>
+          <div class="msg-body">
+            Chat limpiado. Consultá de nuevo: códigos, números de ley, plazos, jurisprudencia o portales oficiales.
+          </div>
+        </div>`;
+    });
+  </script>
+</body>
+</html>

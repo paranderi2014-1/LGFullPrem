@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="LexIA Paraguay">
+  <rect width="32" height="32" rx="7" fill="#192431"/>
+  <g fill="#b68f70">
+    <circle cx="16" cy="6.15" r="1.7"/>
+    <rect x="4.4" y="7.35" width="23.2" height="2.35" rx="1.15"/>
+    <rect x="14.85" y="8.4" width="2.3" height="15.1" rx="1.1"/>
+    <path d="M4.15 11.15h8.3c.15 4.55-1.7 7.15-4.15 7.15s-4.3-2.6-4.15-7.15z"/>
+    <path d="M19.55 11.15h8.3c.15 4.55-1.7 7.15-4.15 7.15s-4.3-2.6-4.15-7.15z"/>
+    <path d="M10 24.7h12l1.7 2.7H8.3z"/>
+  </g>
+</svg>

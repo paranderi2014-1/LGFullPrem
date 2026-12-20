@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "LexIA Paraguay",
+      "hasCanvas": false,
+      "bodyTextLen": 3846,
+      "bodyTextHash": "817ae065dd62a4569da25e39d2563a55902e4406778e521d1496df929e75a3c4",
+      "bodyTextPrefix": "L LexIA PARAGUAY · LEGAL TRABAJO Inicio Chat con LexIA Investiga",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "LexIA Paraguay",
+      "hasCanvas": false,
+      "bodyTextLen": 3712,
+      "bodyTextHash": "2b494c0d1c437f10bd1de7abf75a9be6ef0fa73599900ce634b6b6774d0629d7",
+      "bodyTextPrefix": "L LexIA PARAGUAY · LEGAL Inicio Chat con LexIA Investigación Red",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
